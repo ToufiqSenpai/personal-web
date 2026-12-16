@@ -65,6 +65,8 @@
   "pages_feeds_no_feeds": "Tidak ada kabar yang ditemukan.",
   "pages_feeds_meta_title": "Kabar",
   "pages_feeds_meta_description": "Opini singkat, tautan menarik, dan pembaruan kecil.",
+  "pages_article_back_home": "Kembali ke beranda",
+  "pages_article_reading_time": "{minutes} menit baca",
   "pages_not_found_title": "404 // ALAMAT_TIDAK_DITEMUKAN",
   "pages_not_found_subtitle": "Direktori atau berkas yang Anda cari tidak tersedia di dalam basis data.",
   "pages_not_found_cta": "Kembali ke beranda",

@@ -17,6 +17,7 @@ import { Route as FrontendAboutRouteImport } from './app/_frontend/about'
 import { Route as FrontendContactRouteImport } from './app/_frontend/contact'
 import { Route as FrontendFeedsRouteImport } from './app/_frontend/feeds'
 import { Route as FrontendProjectsRouteImport } from './app/_frontend/projects'
+import { Route as FrontendArticlesSlugRouteImport } from './app/_frontend/articles.$slug'
 import { Route as PayloadAdminIndexRouteImport } from './app/_payload/admin.index'
 import { Route as PayloadAdminSplatRouteImport } from './app/_payload/admin.$'
 import { Route as PayloadApiSplatRouteImport } from './app/_payload/api.$'
@@ -59,6 +60,11 @@ const FrontendProjectsRoute = FrontendProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => FrontendRoute,
 } as any)
+const FrontendArticlesSlugRoute = FrontendArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => FrontendRoute,
+} as any)
 const PayloadAdminIndexRoute = PayloadAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof FrontendContactRoute
   '/feeds': typeof FrontendFeedsRoute
   '/projects': typeof FrontendProjectsRoute
+  '/articles/$slug': typeof FrontendArticlesSlugRoute
   '/admin/$': typeof PayloadAdminSplatRoute
   '/api/$': typeof PayloadApiSplatRoute
   '/admin/': typeof PayloadAdminIndexRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/contact': typeof FrontendContactRoute
   '/feeds': typeof FrontendFeedsRoute
   '/projects': typeof FrontendProjectsRoute
+  '/articles/$slug': typeof FrontendArticlesSlugRoute
   '/admin/$': typeof PayloadAdminSplatRoute
   '/api/$': typeof PayloadApiSplatRoute
   '/admin': typeof PayloadAdminIndexRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/_frontend/feeds': typeof FrontendFeedsRoute
   '/_frontend/projects': typeof FrontendProjectsRoute
   '/_frontend/': typeof FrontendIndexRoute
+  '/_frontend/articles/$slug': typeof FrontendArticlesSlugRoute
   '/_payload/admin/$': typeof PayloadAdminSplatRoute
   '/_payload/api/$': typeof PayloadApiSplatRoute
   '/_payload/admin/': typeof PayloadAdminIndexRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/feeds'
     | '/projects'
+    | '/articles/$slug'
     | '/admin/$'
     | '/api/$'
     | '/admin/'
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/feeds'
     | '/projects'
+    | '/articles/$slug'
     | '/admin/$'
     | '/api/$'
     | '/admin'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/_frontend/feeds'
     | '/_frontend/projects'
     | '/_frontend/'
+    | '/_frontend/articles/$slug'
     | '/_payload/admin/$'
     | '/_payload/api/$'
     | '/_payload/admin/'
@@ -212,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrontendProjectsRouteImport
       parentRoute: typeof FrontendRoute
     }
+    '/_frontend/articles/$slug': {
+      id: '/_frontend/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof FrontendArticlesSlugRouteImport
+      parentRoute: typeof FrontendRoute
+    }
     '/_payload/admin/': {
       id: '/_payload/admin/'
       path: '/admin'
@@ -243,6 +262,7 @@ interface FrontendRouteChildren {
   FrontendFeedsRoute: typeof FrontendFeedsRoute
   FrontendProjectsRoute: typeof FrontendProjectsRoute
   FrontendIndexRoute: typeof FrontendIndexRoute
+  FrontendArticlesSlugRoute: typeof FrontendArticlesSlugRoute
 }
 
 const FrontendRouteChildren: FrontendRouteChildren = {
@@ -252,6 +272,7 @@ const FrontendRouteChildren: FrontendRouteChildren = {
   FrontendFeedsRoute: FrontendFeedsRoute,
   FrontendProjectsRoute: FrontendProjectsRoute,
   FrontendIndexRoute: FrontendIndexRoute,
+  FrontendArticlesSlugRoute: FrontendArticlesSlugRoute,
 }
 
 const FrontendRouteWithChildren = FrontendRoute._addFileChildren(

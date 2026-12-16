@@ -222,6 +222,19 @@ button {
   color: var(--color-muted);
   font-size: 0.875rem;
   line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.prose-article {
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.prose-article p,
+.prose-article li {
+  color: color-mix(in srgb, var(--color-ink) 88%, var(--color-muted));
 }
 
 .prose > * + * {

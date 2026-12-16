@@ -85,3 +85,31 @@ export const getFeaturedArticlesFn = query.handler(async (): Promise<Article[]> 
 
   return docs
 })
+
+export const getArticleBySlugFn = createServerFn({ method: 'GET' })
+  .validator((slug: string) => slug.trim())
+  .handler(async ({ data: slug }): Promise<Article | null> => {
+    if (!slug) return null
+
+    const payload = await getPayloadClient()
+    const { docs } = await payload.find({
+      collection: 'articles',
+      limit: 1,
+      where: {
+        slug: { equals: slug },
+        status: { equals: 'published' },
+      },
+      locale: getLocale(),
+      depth: 2,
+      overrideAccess: true,
+    })
+
+    const article = docs.at(0)
+    if (!article) return null
+
+    // Keep the author as an id so the admin user's email is not serialized to the client.
+    return {
+      ...article,
+      author: typeof article.author === 'string' ? article.author : article.author.id,
+    }
+  })
