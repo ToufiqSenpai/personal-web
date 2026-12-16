@@ -1,9 +1,10 @@
 import * as stylex from '@stylexjs/stylex'
+import { Link } from '@tanstack/react-router'
 import { Reveal } from '@/components/ui/Reveal'
 import { shared } from '@/components/ui/styles'
-import type { Article, Media } from '@/payload-types'
+import type { Article } from '@/payload-types'
 import { m } from '@/paraglide/messages'
-import { localizeHref } from '@/paraglide/runtime'
+import { getLocale } from '@/paraglide/runtime'
 
 const styles = stylex.create({
   list: {
@@ -118,9 +119,10 @@ const styles = stylex.create({
   },
 })
 
-function formatDate(value?: string | null) {
-  if (!value) return ''
-  return new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat(getLocale(), { year: 'numeric', month: 'short', day: 'numeric' }).format(
+    new Date(value),
+  )
 }
 
 function categoryTitle(article: Article) {
@@ -141,24 +143,29 @@ export function FeaturedArticles({ articles }: { readonly articles: Article[] })
 
         <div {...stylex.props(styles.list)}>
           {articles.slice(0, 3).map((article, index) => {
-            const image = article.mainImage as Media
+            const image = typeof article.mainImage === 'object' ? article.mainImage : null
             const category = categoryTitle(article)
 
             return (
               <Reveal key={article.slug} delay={(index + 1) * 100}>
-                <a
-                  href={localizeHref(`/articles/${article.slug}`)}
+                <Link
+                  to="/articles/$slug"
+                  params={{ slug: article.slug }}
                   {...stylex.props(styles.card, index % 2 === 1 && styles.cardReversed)}
                 >
                   <div {...stylex.props(styles.visual)}>
-                    {image.url && <img src={image.url} alt={image.alt} {...stylex.props(styles.image)} />}
+                    {image?.url && <img src={image.url} alt={image.alt} {...stylex.props(styles.image)} />}
                   </div>
 
                   <div {...stylex.props(styles.body)}>
                     <div>
                       <div {...stylex.props(styles.meta)}>
                         {category && <span {...stylex.props(styles.category)}>{category}</span>}
-                        <time {...stylex.props(styles.date)}>{formatDate(article.publishedAt)}</time>
+                        {article.publishedAt && (
+                          <time dateTime={article.publishedAt} {...stylex.props(styles.date)}>
+                            {formatDate(article.publishedAt)}
+                          </time>
+                        )}
                       </div>
                       <h3 {...stylex.props(styles.articleTitle)}>{article.title}</h3>
                       {article.excerpt && <p {...stylex.props(styles.excerpt)}>{article.excerpt}</p>}
@@ -183,7 +190,7 @@ export function FeaturedArticles({ articles }: { readonly articles: Article[] })
                       </svg>
                     </span>
                   </div>
-                </a>
+                </Link>
               </Reveal>
             )
           })}

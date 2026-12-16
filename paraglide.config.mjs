@@ -1,6 +1,6 @@
 // Shared by vite.config.ts (dev/build) and scripts/paraglide.mjs (type generation).
 // Only real frontend routes are localized, so /admin and /api stay untouched.
-const localizedRoutes = ['/', '/about', '/contact', '/feeds', '/projects']
+const localizedRoutes = ['/', '/about', '/articles/:slug', '/contact', '/feeds', '/projects']
 const locales = ['en', 'id', 'ja']
 
 /** @type {import('@inlang/paraglide-js').CompilerOptions} */

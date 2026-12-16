@@ -65,6 +65,8 @@
   "pages_feeds_no_feeds": "No feeds found.",
   "pages_feeds_meta_title": "Feeds",
   "pages_feeds_meta_description": "Short-form thoughts, quick links, and small updates.",
+  "pages_article_back_home": "Back to home",
+  "pages_article_reading_time": "{minutes} min read",
   "pages_not_found_title": "404 // ROUTE_NOT_FOUND",
   "pages_not_found_subtitle": "The requested directory or file does not exist in this database.",
   "pages_not_found_cta": "Return to home",

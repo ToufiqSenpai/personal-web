@@ -65,6 +65,8 @@
   "pages_feeds_no_feeds": "フィードが見つかりません。",
   "pages_feeds_meta_title": "フィード",
   "pages_feeds_meta_description": "短い考察、クイックリンク、そして小さなアップデート。",
+  "pages_article_back_home": "ホームに戻る",
+  "pages_article_reading_time": "{minutes}分で読めます",
   "pages_not_found_title": "404 // ページが見つかりません",
   "pages_not_found_subtitle": "指定されたディレクトリまたはファイルはデータベースに存在しません。",
   "pages_not_found_cta": "ホームに戻る",
